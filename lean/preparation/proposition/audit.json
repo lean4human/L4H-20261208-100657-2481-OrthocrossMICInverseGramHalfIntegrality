@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included. The formal index set in dimension zero would have no entries.",
+      "clause": "dimension-and-basis",
+      "conclusion": "The same Gram assertion applies to each choice of basis and dimension.",
+      "definitions": "The columns of U are the orthonormal basis vectors in complex coordinates.",
+      "dependencies": "The introductory construction in §3.2 and equation (30) specify the basis.",
+      "hypotheses": "The dimension is positive and U belongs to the full complex unitary group.",
+      "nonvacuity": "The identity matrix provides a basis in every positive dimension, including dimension one.",
+      "quantifiers": "Every positive natural dimension and every unitary matrix of that dimension.",
+      "scope_and_credit": "DeBrota, Fuchs and Stacey quantify over any orthocross MIC in v5, so the basis is arbitrary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cross families are empty when d = 1, leaving the single basis projector.",
+      "clause": "basis-and-cross-projectors",
+      "conclusion": "The families agree with (31) through (33). In the imaginary cross projector the upper cross coefficient is −i/2 and the lower cross coefficient is i/2.",
+      "definitions": "The three summands index d + 2 binom(d,2) = d² operators. Multiplication by U supplies the basis change. Taking a weighted outer product conjugates the bra and incorporates the squared normalization factor one half for cross vectors.",
+      "dependencies": "Equations (30) through (33), pp. 8–9, and Mathlib matrix-vector multiplication and vecMulVec.",
+      "hypotheses": "Unitary U preserves vector norms. Strict order makes the two nonzero basis coordinates distinct.",
+      "nonvacuity": "In dimension two there are two basis projectors and one projector per cross family, giving four effects after normalization.",
+      "quantifiers": "One basis index for each j and two cross indices for each strict pair j < k.",
+      "scope_and_credit": "The construction is attributed in §3.2 to Carlton M. Caves, Christopher A. Fuchs and Rüdiger Schack, reference [43].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the frame and normalizing square root both equal the identity.",
+      "clause": "frame-normalization",
+      "conclusion": "The frame and effect realize equations (34) and (35), and the resulting effects sum to the identity.",
+      "definitions": "The frame is Ω and the normalizer is CFC.sqrt of its matrix inverse. The effect uses this normalizer on both sides.",
+      "dependencies": "The fixed upstream frame_eq and posDef_one establish positivity via unitary covariance. Its gram_eq uses the square of the inverse-frame square root.",
+      "hypotheses": "The basis projectors sum to the identity and the cross projectors are positive semidefinite, giving a positive definite frame for unitary U.",
+      "nonvacuity": "Positive definiteness ensures the inverse and positive square root give the stated normalizer in each admissible dimension.",
+      "quantifiers": "Sum over all basis and cross projectors. Normalize every effect using the same frame matrix.",
+      "scope_and_credit": "The frozen formulation follows the positive normalization in §3.2, equations (34)–(35).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the only Gram entry is 1.",
+      "clause": "gram-definition",
+      "conclusion": "The computed matrix is the unnormalized Gram matrix in equation (2). The trace is real on a product of two Hermitian matrices by cyclicity.",
+      "definitions": "Matrix.trace is the sum of the diagonal entries of the ordinary product of the two effects.",
+      "dependencies": "Equation (2), p. 2, with the effects specified in equation (35).",
+      "hypotheses": "Both factors are the Hermitian normalized effects from the same orthocross MIC.",
+      "nonvacuity": "For each dimension the basis and the two cross families have independent Hermitian coordinates, and normalization preserves independence.",
+      "quantifiers": "All ordered pairs of effects, including equal indices.",
+      "scope_and_credit": "The Gram convention is the one used in the DeBrota–Fuchs–Stacey conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one is in scope and the conclusion includes the full square matrix.",
+      "clause": "invertibility-and-entrywise-half-integrality",
+      "conclusion": "All inverse Gram entries lie in one half times the integers, with no sign restriction.",
+      "definitions": "Over ℂ a square matrix is invertible precisely when its determinant is a unit. Dividing the complex equality by two gives the real half-integer z/2.",
+      "dependencies": "The pinned proof constructs a right inverse and derives each integer witness from the explicit dual frame and Gaussian-integer divisibility.",
+      "hypotheses": "The paper's MIC effects form a basis, which implies Gram invertibility. Lean records it explicitly for the total matrix inverse.",
+      "nonvacuity": "The dimension-one inverse entry is 1, with integer witness 2. The same assertion covers diagonal and off-diagonal entries.",
+      "quantifiers": "For every dimension and basis, and every pair of Gram indices, a separate integer witness may be chosen.",
+      "scope_and_credit": "The statement is v5 Conjecture 3 and v1–v2 Conjecture 4 by DeBrota, Fuchs and Stacey. The later Lean proof is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3b106f95245cafe6715397c183b7bf9930c63f63f74f7be44bec25d6a400af5a",
+  "repository": "lean4human/L4H-20261208-100657-2481-OrthocrossMICInverseGramHalfIntegrality",
+  "reviewer_operation": "site-review-iiUmHLg7b5GpHVKWHZ3NEesKZ59Azyy4McoNyD9Le1o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English and Chinese wording and the exact Lean target agree with the v5 statement and with equations (2) and (30)–(35). Choosing any orthonormal basis is equivalent to choosing a unitary U. The weighted outer products reproduce both cross-projector signs and normalizations, and the sum of the basis projectors gives the identity part of the positive frame. Consequently the stated square root and trace give the original Gram matrix. Linear independence of the MIC effects already gives Gram invertibility in the paper, which is made explicit in the target. The final complex equality is exactly membership of each inverse entry in one half times the integers and gives zero imaginary part. The paper presents the claim as open after numerical investigations. The same authors and assertion appear in arXiv v1 as Conjecture 4, and the later fixed Lean declaration proves the full conjecture.",
+  "source_digest": "bb3672274d06a796047fd528e4955b03dcb97b8a52305171a07f8f276c26b4de",
+  "target_id": "proposition"
+}
