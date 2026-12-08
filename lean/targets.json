@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-100657-2481-OrthocrossMICInverseGramHalfIntegrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d$ be a positive integer and let $(|j\\rangle)_{j=1}^d$ be any orthonormal basis of $\\mathbb{C}^d$. Form the $d^2$ rank-one projectors $\\Pi_\\alpha$ onto the vectors below, using the last two vectors for each pair $j<k$.\n\n$$\n|j\\rangle,\\qquad \\frac{|j\\rangle+|k\\rangle}{\\sqrt{2}},\\qquad\n\\frac{|j\\rangle+i|k\\rangle}{\\sqrt{2}}\\quad (j<k).\n$$\n\nThe orthocross minimal informationally complete measurement (MIC) and its Gram matrix are given by\n\n$$\n\\Omega=\\sum_{\\alpha=1}^{d^2}\\Pi_\\alpha,\\qquad\nE_\\alpha=\\Omega^{-1/2}\\Pi_\\alpha\\Omega^{-1/2},\\qquad\nG_{\\alpha\\beta}=\\operatorname{tr}(E_\\alpha E_\\beta).\n$$\n\nHere $\\Omega^{-1/2}$ is the positive square root of $\\Omega^{-1}$. Show that $G$ is invertible and that every entry of its inverse is an integer or a half-integer.\n\n$$\n(G^{-1})_{\\alpha\\beta}\\in\\tfrac12\\mathbb{Z}\\subset\\mathbb{R}\n\\qquad\\text{for all }\\alpha,\\beta.\n$$",
+          "title": "DeBrota–Fuchs–Stacey Conjecture 3 on Half-Integer Inverse Gram Entries of Orthocross MICs",
+          "value": "The inverse of the Gram matrix converts orthocross outcome probabilities to expansion coefficients in the measurement effects. The conjecture restricts every coefficient of this linear reconstruction map to integer multiples of one half in every finite dimension."
+        },
+        "zh": {
+          "statement": "设 $d$ 为正整数，$(|j\\rangle)_{j=1}^d$ 是 $\\mathbb{C}^d$ 的任意标准正交基。取下列向量上的 $d^2$ 个秩一投影 $\\Pi_\\alpha$，其中每个 $j<k$ 对应后两种向量。\n\n$$\n|j\\rangle,\\qquad \\frac{|j\\rangle+|k\\rangle}{\\sqrt{2}},\\qquad\n\\frac{|j\\rangle+i|k\\rangle}{\\sqrt{2}}\\quad (j<k).\n$$\n\n正交交叉最小信息完备测量（orthocross MIC）及其格拉姆矩阵定义如下。\n\n$$\n\\Omega=\\sum_{\\alpha=1}^{d^2}\\Pi_\\alpha,\\qquad\nE_\\alpha=\\Omega^{-1/2}\\Pi_\\alpha\\Omega^{-1/2},\\qquad\nG_{\\alpha\\beta}=\\operatorname{tr}(E_\\alpha E_\\beta).\n$$\n\n其中 $\\Omega^{-1/2}$ 是 $\\Omega^{-1}$ 的正平方根。证明 $G$ 可逆，且其逆矩阵的每个条目都是整数或半整数。\n\n$$\n(G^{-1})_{\\alpha\\beta}\\in\\tfrac12\\mathbb{Z}\\subset\\mathbb{R}\n\\qquad\\text{对所有 }\\alpha,\\beta.\n$$",
+          "title": "DeBrota–Fuchs–Stacey 猜想 3：正交交叉最小信息完备测量的逆格拉姆矩阵半整数性",
+          "value": "格拉姆矩阵的逆将正交交叉测量的结果概率转换为以测量效应为基的展开系数。该猜想断言，在任意有限维数中，这一线性重构映射的每个矩阵条目都是二分之一的整数倍。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John B. DeBrota",
+          "Christopher A. Fuchs",
+          "Blake C. Stacey"
+        ],
+        "locator": "arXiv:1812.08762v5, §3.2 “MICs from Random Bases”, Conjecture 3, printed and PDF p. 9. Construction in Eqs. (30)–(35), pp. 8–9, and Gram matrix in Eq. (2), p. 2.",
+        "path": "README.md",
+        "prior_credit": "DeBrota, Fuchs and Stacey posed Conjecture 3 based on numerical investigations in arXiv v5. They credit the orthocross construction to Carlton M. Caves, Christopher A. Fuchs and Rüdiger Schack in §3.2, reference [43]. The later TrureTuring Lean theorem OrthocrossGramHalfInteger.result proves the full conjecture for every dimension and every orthonormal basis at the cited frozen commit.",
+        "revision": "73e5e3f83149f1f3d922a81ebbd2f017a992ec01",
+        "sha256": "bb3672274d06a796047fd528e4955b03dcb97b8a52305171a07f8f276c26b4de"
+      },
+      "state": "preparing",
+      "target_digest": "7d08fe1319db4d4a18e8b60b2d2a6a2e469f7afa4797414e8038295fa82b8f19"
+    }
+  }
 }
