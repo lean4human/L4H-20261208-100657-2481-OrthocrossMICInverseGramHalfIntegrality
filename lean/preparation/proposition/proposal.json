@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be a positive integer and let $(|j\\rangle)_{j=1}^d$ be any orthonormal basis of $\\mathbb{C}^d$.",
+      "id": "dimension-and-basis",
+      "lean_fragment": "∀ (d : ℕ), 0 < d → ∀ (U : Matrix.unitaryGroup (Fin d) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|j\\rangle,\\qquad \\frac{|j\\rangle+|k\\rangle}{\\sqrt{2}},\\qquad\n\\frac{|j\\rangle+i|k\\rangle}{\\sqrt{2}}\\quad (j<k).",
+      "id": "basis-and-cross-projectors",
+      "lean_fragment": "abbrev OrthocrossHalfInteger.Pair (d : ℕ) := {p : Fin d × Fin d // p.1 < p.2}\n\n/-- Basis projectors, followed by one real and one imaginary cross projector per pair. -/\nabbrev OrthocrossHalfInteger.Index (d : ℕ) :=\n  Fin d ⊕ OrthocrossHalfInteger.Pair d ⊕ OrthocrossHalfInteger.Pair d\n\nnoncomputable def OrthocrossHalfInteger.vector {d : ℕ} :\n    OrthocrossHalfInteger.Index d → Fin d → ℂ\n  | .inl j => Pi.single j 1\n  | .inr (.inl p) => Pi.single p.1.1 1 + Pi.single p.1.2 1\n  | .inr (.inr p) => Pi.single p.1.1 1 + Pi.single p.1.2 I\n\nnoncomputable def OrthocrossHalfInteger.weight {d : ℕ} :\n    OrthocrossHalfInteger.Index d → ℂ\n  | .inl _ => 1\n  | .inr _ => 1 / 2\n\nnoncomputable def OrthocrossHalfInteger.projector {d : ℕ}\n    (U : Matrix (Fin d) (Fin d) ℂ) (α : OrthocrossHalfInteger.Index d) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  OrthocrossHalfInteger.weight α •\n    vecMulVec (U *ᵥ OrthocrossHalfInteger.vector α) (star (U *ᵥ OrthocrossHalfInteger.vector α))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\Omega^{-1/2}$ is the positive square root of $\\Omega^{-1}$.",
+      "id": "frame-normalization",
+      "lean_fragment": "noncomputable def OrthocrossHalfInteger.frame {d : ℕ}\n    (U : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ :=\n  ∑ α, OrthocrossHalfInteger.projector U α\n\nnoncomputable def OrthocrossHalfInteger.effect {d : ℕ}\n    (U : Matrix (Fin d) (Fin d) ℂ) (α : OrthocrossHalfInteger.Index d) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  let S := CFC.sqrt ((OrthocrossHalfInteger.frame U)⁻¹)\n  S * OrthocrossHalfInteger.projector U α * S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "G_{\\alpha\\beta}=\\operatorname{tr}(E_\\alpha E_\\beta).",
+      "id": "gram-definition",
+      "lean_fragment": "Matrix.of fun α β => (OrthocrossHalfInteger.effect U α * OrthocrossHalfInteger.effect U β).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(G^{-1})_{\\alpha\\beta}\\in\\tfrac12\\mathbb{Z}\\subset\\mathbb{R}\n\\qquad\\text{for all }\\alpha,\\beta.",
+      "id": "invertibility-and-entrywise-half-integrality",
+      "lean_fragment": "IsUnit G.det ∧ ∀ α β, ∃ z : ℤ, 2 * (G⁻¹) α β = (z : ℂ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-73e5e3f83149f1f3d922a81ebbd2f017a992ec01",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition defines the orthocross measurement for every positive dimension and every orthonormal basis. It records Gram invertibility and the half-integrality of each inverse entry.",
+      "credit": "John B. DeBrota, Christopher A. Fuchs and Blake C. Stacey posed the claim in arXiv:1812.08762v1 on 20 December 2018 as Conjecture 4 (§3, p. 10). It is Conjecture 3 in v3 through v5. The frozen manuscript cites v5 (21 September 2020), §3.2, p. 9. The authors credit Carlton M. Caves, Christopher A. Fuchs and Rüdiger Schack for the orthocross construction. The later TrureTuring theorem OrthocrossGramHalfInteger.result proves the full assertion at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "The authors report numerical evidence for half-integral entries in the inverse Gram matrix of orthocross measurements. This inverse takes outcome probabilities to coefficients in the basis of measurement effects.",
+      "statement": "Let $d$ be a positive integer and let $(|j\\rangle)_{j=1}^d$ be any orthonormal basis of $\\mathbb{C}^d$. Form the $d^2$ rank-one projectors $\\Pi_\\alpha$ onto the vectors below, using the last two vectors for each pair $j<k$.\n\n$$\n|j\\rangle,\\qquad \\frac{|j\\rangle+|k\\rangle}{\\sqrt{2}},\\qquad\n\\frac{|j\\rangle+i|k\\rangle}{\\sqrt{2}}\\quad (j<k).\n$$\n\nThe orthocross minimal informationally complete measurement (MIC) and its Gram matrix are given by\n\n$$\n\\Omega=\\sum_{\\alpha=1}^{d^2}\\Pi_\\alpha,\\qquad\nE_\\alpha=\\Omega^{-1/2}\\Pi_\\alpha\\Omega^{-1/2},\\qquad\nG_{\\alpha\\beta}=\\operatorname{tr}(E_\\alpha E_\\beta).\n$$\n\nHere $\\Omega^{-1/2}$ is the positive square root of $\\Omega^{-1}$. Show that $G$ is invertible and that every entry of its inverse is an integer or a half-integer.\n\n$$\n(G^{-1})_{\\alpha\\beta}\\in\\tfrac12\\mathbb{Z}\\subset\\mathbb{R}\n\\qquad\\text{for all }\\alpha,\\beta.\n$$",
+      "title": "DeBrota–Fuchs–Stacey Conjecture 3 on Half-Integer Inverse Gram Entries of Orthocross MICs"
+    },
+    "zh": {
+      "contribution": "冻结命题定义任意正维和任意标准正交基上的正交交叉测量，并断言其格拉姆矩阵可逆且逆矩阵的每个条目都是二分之一的整数倍。",
+      "credit": "John B. DeBrota、Christopher A. Fuchs 和 Blake C. Stacey 于 2018 年 12 月 20 日在 arXiv:1812.08762v1 第 3 节第 10 页提出此命题，当时编号为猜想 4。v3 至 v5 编为猜想 3。冻结稿引自 2020 年 9 月 21 日的 v5 第 3.2 节第 9 页。作者将正交交叉构造归功于 Carlton M. Caves、Christopher A. Fuchs 和 Rüdiger Schack。TrureTuring 后来在固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 中用 OrthocrossGramHalfInteger.result 证明了完整命题。",
+      "motivation": "作者根据数值结果提出正交交叉测量的逆格拉姆矩阵条目均为二分之一的整数倍。该逆矩阵把测量结果的概率转换为以测量效应为基的展开系数。",
+      "statement": "设 $d$ 为正整数，$(|j\\rangle)_{j=1}^d$ 是 $\\mathbb{C}^d$ 的任意标准正交基。取下列向量上的 $d^2$ 个秩一投影 $\\Pi_\\alpha$，其中每个 $j<k$ 对应后两种向量。\n\n$$\n|j\\rangle,\\qquad \\frac{|j\\rangle+|k\\rangle}{\\sqrt{2}},\\qquad\n\\frac{|j\\rangle+i|k\\rangle}{\\sqrt{2}}\\quad (j<k).\n$$\n\n正交交叉最小信息完备测量（orthocross MIC）及其格拉姆矩阵定义如下。\n\n$$\n\\Omega=\\sum_{\\alpha=1}^{d^2}\\Pi_\\alpha,\\qquad\nE_\\alpha=\\Omega^{-1/2}\\Pi_\\alpha\\Omega^{-1/2},\\qquad\nG_{\\alpha\\beta}=\\operatorname{tr}(E_\\alpha E_\\beta).\n$$\n\n其中 $\\Omega^{-1/2}$ 是 $\\Omega^{-1}$ 的正平方根。证明 $G$ 可逆，且其逆矩阵的每个条目都是整数或半整数。\n\n$$\n(G^{-1})_{\\alpha\\beta}\\in\\tfrac12\\mathbb{Z}\\subset\\mathbb{R}\n\\qquad\\text{对所有 }\\alpha,\\beta.\n$$",
+      "title": "DeBrota–Fuchs–Stacey 猜想 3：正交交叉最小信息完备测量的逆格拉姆矩阵半整数性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-100657-2481-OrthocrossMICInverseGramHalfIntegrality",
+  "review_scope": {
+    "boundary_cases": "Dimension one has just one basis projector and Gram entry 1. The index pair restriction keeps each cross family complete without duplicating reversed pairs.",
+    "correspondence": {
+      "conclusion": "The Gram matrix is invertible and every entry of its inverse is a real integer multiple of one half.",
+      "correspondence": "Set the physical basis vectors to U e_j. The real and imaginary cross vectors have squared norm two, so each cross outer product is scaled by one half. Their sum and normalization give exactly the effects in (35). The determinant assertion ensures an ordinary inverse, and the complex integer equality imposes the required real half-integrality.",
+      "definitions": "The three index families select the basis, real cross and imaginary cross projectors. The frame is their sum, the effects use the positive square root of the inverse frame, and the Gram matrix takes the unnormalized trace of each product.",
+      "hypotheses": "A positive finite complex dimension and an arbitrary orthonormal basis, expressed as the columns of an arbitrary unitary.",
+      "reviewer": "site-review-iiUmHLg7b5GpHVKWHZ3NEesKZ59Azyy4McoNyD9Le1o",
+      "scope": "The target covers all orthocross MICs constructed in §3.2. The nearby orthogonality conjectures concern G itself, and v5 Conjecture 4 concerns the spectral plateau in dimension three. The v1–v2 conjecture about the Stieltjes property is a separate predicate on the inverse.",
+      "source_statement": "arXiv:1812.08762v5, §3.2, p. 9, Conjecture 3. The projectors and normalization are specified by equations (30)–(35) and the Gram convention by equation (2)."
+    },
+    "dependencies": "The published construction and Gram convention are from the fixed arXiv version. Lean uses Mathlib matrix order, traces and the continuous functional calculus. The later result was checked from the fixed TrureTuring source against this frozen target.",
+    "domains": "Fin d indexes complex coordinates and the sum type indexes all d² effects. The unitary group includes all orthonormal bases, and ℤ supplies the entrywise witnesses.",
+    "nonvacuity": "The identity unitary gives an example in every positive dimension. The frame dominates the identity, and the projectors span the Hermitian operators through their diagonal, real-off-diagonal and imaginary-off-diagonal coordinates.",
+    "preparer": "site-publication-73e5e3f83149f1f3d922a81ebbd2f017a992ec01",
+    "reviewer": "site-review-iiUmHLg7b5GpHVKWHZ3NEesKZ59Azyy4McoNyD9Le1o",
+    "source_sha256": "bb3672274d06a796047fd528e4955b03dcb97b8a52305171a07f8f276c26b4de",
+    "target_digest": "7d08fe1319db4d4a18e8b60b2d2a6a2e469f7afa4797414e8038295fa82b8f19"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John B. DeBrota",
+      "Christopher A. Fuchs",
+      "Blake C. Stacey"
+    ],
+    "locator": "arXiv:1812.08762v5, §3.2 “MICs from Random Bases”, Conjecture 3, printed and PDF p. 9. Construction in Eqs. (30)–(35), pp. 8–9, and Gram matrix in Eq. (2), p. 2.",
+    "path": "README.md",
+    "prior_credit": "DeBrota, Fuchs and Stacey posed Conjecture 3 based on numerical investigations in arXiv v5. They credit the orthocross construction to Carlton M. Caves, Christopher A. Fuchs and Rüdiger Schack in §3.2, reference [43]. The later TrureTuring Lean theorem OrthocrossGramHalfInteger.result proves the full conjecture for every dimension and every orthonormal basis at the cited frozen commit.",
+    "revision": "73e5e3f83149f1f3d922a81ebbd2f017a992ec01",
+    "sha256": "bb3672274d06a796047fd528e4955b03dcb97b8a52305171a07f8f276c26b4de"
+  },
+  "source_digest": "bb3672274d06a796047fd528e4955b03dcb97b8a52305171a07f8f276c26b4de",
+  "sources": {
+    "README.md": {
+      "sha256": "bb3672274d06a796047fd528e4955b03dcb97b8a52305171a07f8f276c26b4de"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\n\nopen Matrix Complex\nopen scoped MatrixOrder ComplexOrder\n\nabbrev OrthocrossHalfInteger.Pair (d : ℕ) := {p : Fin d × Fin d // p.1 < p.2}\n\n/-- Basis projectors, followed by one real and one imaginary cross projector per pair. -/\nabbrev OrthocrossHalfInteger.Index (d : ℕ) :=\n  Fin d ⊕ OrthocrossHalfInteger.Pair d ⊕ OrthocrossHalfInteger.Pair d\n\nnoncomputable def OrthocrossHalfInteger.vector {d : ℕ} :\n    OrthocrossHalfInteger.Index d → Fin d → ℂ\n  | .inl j => Pi.single j 1\n  | .inr (.inl p) => Pi.single p.1.1 1 + Pi.single p.1.2 1\n  | .inr (.inr p) => Pi.single p.1.1 1 + Pi.single p.1.2 I\n\nnoncomputable def OrthocrossHalfInteger.weight {d : ℕ} :\n    OrthocrossHalfInteger.Index d → ℂ\n  | .inl _ => 1\n  | .inr _ => 1 / 2\n\nnoncomputable def OrthocrossHalfInteger.projector {d : ℕ}\n    (U : Matrix (Fin d) (Fin d) ℂ) (α : OrthocrossHalfInteger.Index d) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  OrthocrossHalfInteger.weight α •\n    vecMulVec (U *ᵥ OrthocrossHalfInteger.vector α) (star (U *ᵥ OrthocrossHalfInteger.vector α))\n\nnoncomputable def OrthocrossHalfInteger.frame {d : ℕ}\n    (U : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ :=\n  ∑ α, OrthocrossHalfInteger.projector U α\n\nnoncomputable def OrthocrossHalfInteger.effect {d : ℕ}\n    (U : Matrix (Fin d) (Fin d) ℂ) (α : OrthocrossHalfInteger.Index d) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  let S := CFC.sqrt ((OrthocrossHalfInteger.frame U)⁻¹)\n  S * OrthocrossHalfInteger.projector U α * S\n\nnoncomputable def OrthocrossHalfInteger.gram {d : ℕ}\n    (U : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (OrthocrossHalfInteger.Index d) (OrthocrossHalfInteger.Index d) ℂ :=\n  Matrix.of fun α β => (OrthocrossHalfInteger.effect U α * OrthocrossHalfInteger.effect U β).trace\n\n/-- DeBrota, Fuchs and Stacey, arXiv:1812.08762v5, §3.2, Conjecture 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 0 < d → ∀ (U : Matrix.unitaryGroup (Fin d) ℂ),\n    let G := OrthocrossHalfInteger.gram (U : Matrix (Fin d) (Fin d) ℂ)\n    IsUnit G.det ∧ ∀ α β, ∃ z : ℤ, 2 * (G⁻¹) α β = (z : ℂ)\n",
+    "state": "preparing",
+    "target_digest": "7d08fe1319db4d4a18e8b60b2d2a6a2e469f7afa4797414e8038295fa82b8f19"
+  },
+  "target_id": "proposition"
+}

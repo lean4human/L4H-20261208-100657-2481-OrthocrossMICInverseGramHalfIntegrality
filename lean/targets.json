@@ -24,6 +24,30 @@
           "value": "格拉姆矩阵的逆将正交交叉测量的结果概率转换为以测量效应为基的展开系数。该猜想断言，在任意有限维数中，这一线性重构映射的每个矩阵条目都是二分之一的整数倍。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one has just one basis projector and Gram entry 1. The index pair restriction keeps each cross family complete without duplicating reversed pairs.",
+        "correspondence": {
+          "conclusion": "The Gram matrix is invertible and every entry of its inverse is a real integer multiple of one half.",
+          "correspondence": "Set the physical basis vectors to U e_j. The real and imaginary cross vectors have squared norm two, so each cross outer product is scaled by one half. Their sum and normalization give exactly the effects in (35). The determinant assertion ensures an ordinary inverse, and the complex integer equality imposes the required real half-integrality.",
+          "definitions": "The three index families select the basis, real cross and imaginary cross projectors. The frame is their sum, the effects use the positive square root of the inverse frame, and the Gram matrix takes the unnormalized trace of each product.",
+          "hypotheses": "A positive finite complex dimension and an arbitrary orthonormal basis, expressed as the columns of an arbitrary unitary.",
+          "reviewer": "site-review-iiUmHLg7b5GpHVKWHZ3NEesKZ59Azyy4McoNyD9Le1o",
+          "scope": "The target covers all orthocross MICs constructed in §3.2. The nearby orthogonality conjectures concern G itself, and v5 Conjecture 4 concerns the spectral plateau in dimension three. The v1–v2 conjecture about the Stieltjes property is a separate predicate on the inverse.",
+          "source_statement": "arXiv:1812.08762v5, §3.2, p. 9, Conjecture 3. The projectors and normalization are specified by equations (30)–(35) and the Gram convention by equation (2)."
+        },
+        "dependencies": "The published construction and Gram convention are from the fixed arXiv version. Lean uses Mathlib matrix order, traces and the continuous functional calculus. The later result was checked from the fixed TrureTuring source against this frozen target.",
+        "domains": "Fin d indexes complex coordinates and the sum type indexes all d² effects. The unitary group includes all orthonormal bases, and ℤ supplies the entrywise witnesses.",
+        "evidence": {
+          "audit_sha256": "28cf344252a010434f00f1ecc0073f1448b67287770f87143dae5f4cb7fcde20",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3b106f95245cafe6715397c183b7bf9930c63f63f74f7be44bec25d6a400af5a"
+        },
+        "nonvacuity": "The identity unitary gives an example in every positive dimension. The frame dominates the identity, and the projectors span the Hermitian operators through their diagonal, real-off-diagonal and imaginary-off-diagonal coordinates.",
+        "preparer": "site-publication-73e5e3f83149f1f3d922a81ebbd2f017a992ec01",
+        "reviewer": "site-review-iiUmHLg7b5GpHVKWHZ3NEesKZ59Azyy4McoNyD9Le1o",
+        "source_sha256": "bb3672274d06a796047fd528e4955b03dcb97b8a52305171a07f8f276c26b4de",
+        "target_digest": "7d08fe1319db4d4a18e8b60b2d2a6a2e469f7afa4797414e8038295fa82b8f19"
+      },
       "source": {
         "authors": [
           "John B. DeBrota",
@@ -36,7 +60,7 @@
         "revision": "73e5e3f83149f1f3d922a81ebbd2f017a992ec01",
         "sha256": "bb3672274d06a796047fd528e4955b03dcb97b8a52305171a07f8f276c26b4de"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7d08fe1319db4d4a18e8b60b2d2a6a2e469f7afa4797414e8038295fa82b8f19"
     }
   }
